@@ -190,7 +190,8 @@ h2 {
 
 /* Book covers of recent chapters */
 .section h2 .ja {
-  margin-left: 6px;
+  display: inline-block;   /* wraps as a whole onto the next line rather than breaking inside */
+  margin-left: 0;
   letter-spacing: 0.04em;
   text-transform: none;
 }
@@ -359,8 +360,8 @@ h2 {
 .social {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -369,8 +370,8 @@ h2 {
 }
 
 .social svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   fill: currentColor;
 }
 
@@ -378,14 +379,6 @@ h2 {
 .social:focus-visible {
   border-color: currentColor;
   transform: translateY(-2px);
-}
-
-.social svg.stroke {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* Brand color of each service on hover */
@@ -397,16 +390,6 @@ h2 {
 .social-researchgate:hover,
 .social-researchgate:focus-visible {
   color: #00ccbb;
-}
-
-.social-researchmap:hover,
-.social-researchmap:focus-visible {
-  color: #1f7fc4;
-}
-
-.social-trios:hover,
-.social-trios:focus-visible {
-  color: var(--accent);
 }
 
 /* ---------- Subpage (Publications) ---------- */
