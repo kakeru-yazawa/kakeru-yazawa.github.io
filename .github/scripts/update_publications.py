@@ -147,7 +147,8 @@ def paper_parts(it):
     if english and english != original:
         title += f" [{esc(english)}]"
     venue = pick(it.get("publication_name"), ja)
-    publisher = pick(it.get("publisher"), ja)
+    # APA leaves out business designations: "inext Co., Ltd." -> "inext"
+    publisher = re.sub(r",?\s+(Co\.,?\s*)?(Ltd|Inc|LLC)\.?$", "", pick(it.get("publisher"), ja))
     if it.get("published_paper_type") == "doctoral_thesis":
         # APA: "*Title* [Doctoral dissertation, Institution]. Archive"
         title = f"<i>{title}</i> [Doctoral dissertation, {esc(publisher)}]" if publisher else f"<i>{title}</i>"
