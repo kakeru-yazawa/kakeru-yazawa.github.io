@@ -1,8 +1,11 @@
 """Rebuild publications.html from researchmap.
 
+Run by hand when there is something new. It used to run daily in GitHub Actions, but since
+2026-12-21 the researchmap API only accepts IP addresses registered with JST (others get 403).
+
 Usage:
-  python .github/scripts/update_publications.py            # fetch from the researchmap API
-  python .github/scripts/update_publications.py --data DIR # use saved API responses (DIR/<type>.json)
+  python .github/scripts/update_publications.py --data DIR # use saved data (DIR/<type>.json, {"items": [...]})
+  python .github/scripts/update_publications.py            # fetch from the researchmap API (registered IPs only)
 
 Papers (published_papers) and books/chapters (books_etc) are merged, grouped by year,
 and listed alphabetically by author within each year (English works first, then Japanese).
